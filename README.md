@@ -1,6 +1,6 @@
 # Amazon Books Backend API
 
-A RESTful backend API for simplified Amazon Books application, built with Node.js, Express.js, and PostgreSQL.
+A RESTful backend API for a simplified Amazon Books application, built with Node.js, Express.js, and PostgreSQL.
 
 The project is designed to support core bookstore functionality, including book management, browsing, searching, inventory tracking, and customer features such as shopping carts, orders, and reviews.
 
@@ -272,8 +272,6 @@ node scripts/test-db.js
 This verifies that the application can successfully establish a connection to PostgreSQL.
 
 The Books API endpoints have also been manually tested using Postman.
-
-Automated API test cases have not yet been implemented.
 
 ## Development Status
 
