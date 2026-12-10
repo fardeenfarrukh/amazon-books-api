@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+
+# Allow example encironment file
+!.env.example
+
+# Logs
+#.log
+npm-debug.log*
+
+# Operating system files
+.DS Store
+Thumbs.db
