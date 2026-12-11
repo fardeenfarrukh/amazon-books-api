@@ -28,6 +28,8 @@ amazon-books-api/
 ├── database/
 │   └── schema.sql
 ├── docs/
+│   ├── adr/
+│   │   └── ADR-001-bookstore-api-architecture.md
 │   └── diagrams/
 │       └── database-erd.md
 ├── scripts/
