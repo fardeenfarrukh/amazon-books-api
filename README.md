@@ -20,6 +20,8 @@ The application follows a modular structure to keep the code organized, maintain
 | dotenv | Environment variable management |
 | Nodemon | Automatic server restarts during development |
 | Node.js Test Runner | Automated testing |
+| Supertest | HTTP-level API testing |
+| c8 | Code coverage reporting |
 
 ## Project Structure
 
@@ -30,10 +32,12 @@ amazon-books-api/
 ├── docs/
 │   ├── adr/
 │   │   └── ADR-001-bookstore-api-architecture.md
-│   └── diagrams/
-│       └── database-erd.md
+│   ├── diagrams/
+│   │   └── database-erd.md
+│   └── testing/
+│       └── qa-test-report.md
 ├── scripts/
-│   └── test-db.js
+│   └── check-db-connection.js
 ├── src/
 │   ├── config/
 │   │   ├── env.js
@@ -46,13 +50,23 @@ amazon-books-api/
 │   │       ├── books.routes.js
 │   │       ├── books.controller.js
 │   │       └── books.service.js
-│   ├── shared/
-│   │   ├── utils/
-│   │   └── constants/
 │   ├── routes/
 │   │   └── index.js
 │   ├── app.js
 │   └── server.js
+├── tests/
+│   ├── integration/
+│   │   └── books/
+│   │       └── books.api.test.js
+│   └── unit/
+│       ├── books/
+│       │   ├── books.controller.test.js
+│       │   └── books.service.test.js
+│       └── middleware/
+│           └── error-handler.test.js
+├── coverage/
+│   ├── index.html
+│   └── lcov.info
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -257,23 +271,46 @@ No request body is required.
 
 ## Testing
 
-The project uses the built-in Node.js test runner. Automated test cases are planned but have not yet been implemented.
+The project uses the built-in Node.js test runner (node:test) for automated unit and integration testing.
 
-Run the automated test suite using:
+The test suite covers:
+
+- **Books Service:** Database query operations, returned records, missing records, and database error handling.
+- **Books Controller:** HTTP responses, input validation, missing records, and service error handling.
+- **Books API Integration:** CRUD operations, input validation, and interations with a dedicated PostgreSQL test database.
+- **Error Handler:** HTTP status codes, PostgreSQL error handling, and protection against exposing internal error details.
+
+### Run Automated Test
 
 ```bash
 npm test
 ```
 
-A database connectivity check is also available:
+The automated tests use a separate PostgreSQL database named `amazon_books_test` to avoid affecting the development database.
+
+### Code Coverage
+
+Generate a code coverage report using `c8`:
 
 ```bash
-node scripts/test-db.js
+npx c8 --all --include="src/**/*.js" --exclude="src/server.js" --reporter=text --reporter=lcov --reporter=html node --env-file=.env.test --test
+```
+
+The coverage report includes statement, branch, function, and line coverage. HTML and LCOV reports are generated in the `coverage/` directory.
+
+### Database Connectivity Check
+
+A separate database connectivity check is available:
+
+```bash
+node scripts/check-db-connection.js
 ```
 
 This verifies that the application can successfully establish a connection to PostgreSQL.
 
-The Books API endpoints have also been manually tested using Postman.
+For detailed test scenarios, execution results, coverage figures, and documented limitations, see:
+
+`docs/testing/qa-test-report.md`
 
 ## Development Status
 
@@ -294,6 +331,11 @@ The project is being developed incrementally.
 - Initial Books module implementation.
 - Book creation, retrieval, updating, and deletion endpoints.
 - Manual testing of all five Books API endpoints using Postman.
+- Automated unit tests for Books services and controllers.
+- Automated integration tests using a dedicated PostgreSQL test database.
+- API input validation and error-handling tests.
+- Code coverage reporting.
+- QA test report documenting test scenarios, results, and limitations.
 
 ### Planned
 
@@ -302,7 +344,6 @@ The project is being developed incrementally.
 - Book search and filtering.
 - Inventory management.
 - Swagger / OpenAPI API documentation.
-- Automated API testing.
 - Customer authentication and authorization.
 - Shopping cart functionality.
 - Order management and order history.

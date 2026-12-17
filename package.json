@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "node --test"
+    "test": "node --env-file=.env.test --test"
   },
   "keywords": [
     "amazon",
@@ -25,6 +25,8 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "c8": "^12.0.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
   }
 }

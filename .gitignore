@@ -4,9 +4,10 @@ node_modules/
 # Environment variables
 .env
 .env.*
-
-# Allow example encironment file
 !.env.example
+
+# Coverage reports
+coverage/
 
 # Logs
 #.log
